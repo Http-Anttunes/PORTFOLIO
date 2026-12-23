@@ -1277,11 +1277,11 @@
 
         <div class="hero-visual-wrap reveal">
           <div class="media-slot hero-media">
-            <img src="imagens/capa.jpg" alt="Arte de lettering e caligrafia por Gabriel Antunes" loading="eager">
+            <img src="capa.jpg" alt="Arte de lettering e caligrafia por Gabriel Antunes" loading="eager">
             <div class="media-fallback media-fallback--dark" aria-hidden="true">
               <span class="fallback-script">Palavras que<br>viram arte</span>
               <span class="fallback-sub">Lettering &amp; Caligrafia</span>
-              <span class="fallback-file">imagens/capa.jpg</span>
+              <span class="fallback-file">capa.jpg</span>
             </div>
           </div>
 
@@ -1298,11 +1298,11 @@
       <div class="container about-grid">
         <div class="about-media-wrap reveal">
           <div class="media-slot about-media">
-            <img src="imagens/sobre.jpg" alt="Retrato de Gabriel Antunes" loading="lazy">
+            <img src="sobre.jpg" alt="Retrato de Gabriel Antunes" loading="lazy">
             <div class="media-fallback" aria-hidden="true">
               <span class="fallback-script">Muito prazer</span>
               <span class="fallback-sub">Foto de apresentação</span>
-              <span class="fallback-file">imagens/sobre.jpg</span>
+              <span class="fallback-file">sobre.jpg</span>
             </div>
           </div>
           <div class="about-caption">
@@ -1445,11 +1445,11 @@
         <div class="gallery-grid" id="galleryGrid">
           <article class="work-card reveal" data-category="paredes">
             <div class="media-slot">
-              <img src="imagens/parede-1.jpg" alt="Lettering em parede com tinta" loading="lazy">
+              <img src="parede-1.jpg" alt="Lettering em parede com tinta" loading="lazy">
               <div class="media-fallback media-fallback--dark" aria-hidden="true">
                 <span class="fallback-script">Parede 01</span>
                 <span class="fallback-sub">Tinta ou giz</span>
-                <span class="fallback-file">imagens/parede-1.jpg</span>
+                <span class="fallback-file">parede-1.jpg</span>
               </div>
             </div>
             <div class="work-info">
@@ -1460,11 +1460,11 @@
 
           <article class="work-card reveal" data-category="personalizacao">
             <div class="media-slot">
-              <img src="imagens/parede-2.jpg" alt="Arte de lettering — Você é lindo do seu jeito" loading="lazy">
+              <img src="parede-2.jpg" alt="Arte de lettering — Você é lindo do seu jeito" loading="lazy">
               <div class="media-fallback media-fallback--dark" aria-hidden="true">
                 <span class="fallback-script">Lettering</span>
                 <span class="fallback-sub">Arte autoral</span>
-                <span class="fallback-file">imagens/parede-2.jpg</span>
+                <span class="fallback-file">parede-2.jpg</span>
               </div>
             </div>
             <div class="work-info">
@@ -1475,11 +1475,11 @@
 
           <article class="work-card reveal" data-category="personalizacao">
             <div class="media-slot">
-              <img src="imagens/quadro-1.jpg" alt="Quadro personalizado em arte digital minimalista de família com lettering" loading="lazy">
+              <img src="quadro-1.jpg" alt="Quadro personalizado em arte digital minimalista de família com lettering" loading="lazy">
               <div class="media-fallback" aria-hidden="true">
                 <span class="fallback-script">Quadro digital</span>
                 <span class="fallback-sub">Arte digital personalizada</span>
-                <span class="fallback-file">imagens/quadro-1.jpg</span>
+                <span class="fallback-file">quadro-1.jpg</span>
               </div>
             </div>
             <div class="work-info">
@@ -1490,11 +1490,11 @@
 
           <article class="work-card reveal" data-category="personalizacao">
             <div class="media-slot">
-              <img src="imagens/presente-1.jpg" alt="Sacola e caixa para presente personalizada" loading="lazy">
+              <img src="presente-1.jpg" alt="Sacola e caixa para presente personalizada" loading="lazy">
               <div class="media-fallback" aria-hidden="true">
                 <span class="fallback-script">Presentes</span>
                 <span class="fallback-sub">Sacolas e caixas</span>
-                <span class="fallback-file">imagens/presente-1.jpg</span>
+                <span class="fallback-file">presente-1.jpg</span>
               </div>
             </div>
             <div class="work-info">
@@ -1505,11 +1505,11 @@
 
           <article class="work-card reveal" data-category="personalizacao">
             <div class="media-slot">
-              <img src="imagens/cartao-1.jpg" alt="Cartão e arte personalizada em lettering" loading="lazy">
+              <img src="cartao-1.jpg" alt="Cartão e arte personalizada em lettering" loading="lazy">
               <div class="media-fallback" aria-hidden="true">
                 <span class="fallback-script">Cartões &amp; artes</span>
                 <span class="fallback-sub">Artes personalizadas</span>
-                <span class="fallback-file">imagens/cartao-1.jpg</span>
+                <span class="fallback-file">cartao-1.jpg</span>
               </div>
             </div>
             <div class="work-info">
@@ -1520,11 +1520,11 @@
 
           <article class="work-card reveal" data-category="personalizacao">
             <div class="media-slot">
-              <img src="imagens/marcador-1.jpg" alt="Cartão e arte personalizada com lettering" loading="lazy">
+              <img src="marcador-1.jpg" alt="Cartão e arte personalizada com lettering" loading="lazy">
               <div class="media-fallback" aria-hidden="true">
                 <span class="fallback-script">Cartões &amp; artes</span>
                 <span class="fallback-sub">Artes personalizadas</span>
-                <span class="fallback-file">imagens/marcador-1.jpg</span>
+                <span class="fallback-file">marcador-1.jpg</span>
               </div>
             </div>
             <div class="work-info">
@@ -1680,7 +1680,7 @@
       });
       navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
 
-      // Fallback automático para imagens ainda não adicionadas na pasta imagens/
+      // Fallback automático para imagens ausentes
       document.querySelectorAll('.media-slot img').forEach(img => {
         const markLoaded = () => img.classList.add('is-loaded');
         const markMissing = () => img.classList.add('is-missing');
@@ -1756,7 +1756,7 @@
         card.addEventListener('click', () => {
           const img = card.querySelector('img');
           if (!img || !img.classList.contains('is-loaded')) {
-            const fileName = card.querySelector('.fallback-file')?.textContent || 'imagens/';
+            const fileName = card.querySelector('.fallback-file')?.textContent || 'a imagem';
             showToast(`Adicione o arquivo ${fileName} para visualizar a foto.`);
             return;
           }
