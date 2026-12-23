@@ -1,0 +1,1807 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gabriel Antunes — Lettering e Caligrafia</title>
+  <meta name="description" content="Portfólio criativo de Gabriel Antunes. Lettering artístico em paredes, caligrafia, ilustração digital minimalista e peças personalizadas.">
+  <meta property="og:title" content="Gabriel Antunes — Creative Portfolio">
+  <meta property="og:description" content="Lettering e caligrafia em paredes e peças personalizadas. Bora transformar sua ideia em arte?">
+  <meta property="og:type" content="website">
+
+  <!-- Favicon minimalista (monograma G) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%231A1917'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' fill='%23FAF8F5' font-family='Georgia, serif' font-style='italic' font-size='36'%3EG%3C/text%3E%3C/svg%3E">
+
+  <!-- Fontes do Google (Serif editorial + Sans limpa + toque manuscrito) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&display=swap" rel="stylesheet">
+
+  <script>document.documentElement.classList.add('js');</script>
+
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --surface: #F2EDE6;
+      --surface-card: #FFFFFF;
+      --ink: #1A1917;
+      --ink-dark-bg: #161513;
+      --ink-soft: #5A544C;
+      --ink-muted: #7B746A;
+      --line: #E3DBD0;
+      --accent: #8E5A3C;
+      --accent-hover: #73472E;
+      --accent-light: #D4A383;
+      --paper-on-dark: #F7F3ED;
+      --muted-on-dark: #B5ADA2;
+      --line-on-dark: rgba(247, 243, 237, 0.14);
+
+      --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-script: 'Caveat', 'Segoe Print', cursive;
+
+      --container: 1180px;
+      --nav-height: 76px;
+      --radius: 4px;
+      --radius-lg: 10px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      overflow-x: clip;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: clamp(20px, 5vw, 48px);
+    }
+
+    section {
+      scroll-margin-top: var(--nav-height);
+      padding-block: clamp(72px, 10vw, 128px);
+    }
+
+    /* -------- Navegação -------- */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--nav-height);
+      display: flex;
+      align-items: center;
+      background-color: rgba(250, 248, 245, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s var(--ease), background-color 0.3s var(--ease);
+    }
+
+    .header.is-scrolled {
+      border-bottom-color: var(--line);
+      background-color: rgba(250, 248, 245, 0.96);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      flex-direction: column;
+      line-height: 1.05;
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 1.38rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .brand-sub {
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(18px, 2.6vw, 34px);
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.88rem;
+      font-weight: 400;
+      color: var(--ink-soft);
+      position: relative;
+      padding-block: 6px;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1px;
+      background-color: var(--ink);
+      transition: width 0.3s var(--ease);
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      padding: 9px 18px !important;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      color: var(--ink) !important;
+      font-weight: 500 !important;
+      transition: background-color 0.25s ease, color 0.25s ease !important;
+    }
+
+    .nav-cta::after {
+      display: none !important;
+    }
+
+    .nav-cta:hover {
+      background-color: var(--ink);
+      color: var(--bg) !important;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      color: var(--ink);
+    }
+
+    .menu-toggle:hover {
+      background-color: var(--surface);
+    }
+
+    /* -------- Elementos comuns -------- */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 18px;
+    }
+
+    .eyebrow::before {
+      content: '';
+      width: 28px;
+      height: 1px;
+      background-color: currentColor;
+      opacity: 0.7;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 500;
+      line-height: 1.06;
+      letter-spacing: -0.015em;
+    }
+
+    .script-accent {
+      font-family: var(--font-script);
+      font-weight: 500;
+      color: var(--accent);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 12px 26px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      transition: transform 0.25s var(--ease), background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background-color: var(--ink);
+      color: var(--bg);
+      border: 1px solid var(--ink);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--ink);
+    }
+
+    .btn-light {
+      background-color: var(--paper-on-dark);
+      color: var(--ink-dark-bg);
+      border: 1px solid var(--paper-on-dark);
+    }
+
+    .btn-light:hover {
+      background-color: var(--accent-light);
+      border-color: var(--accent-light);
+    }
+
+    .btn-outline-light {
+      background-color: transparent;
+      color: var(--paper-on-dark);
+      border: 1px solid var(--line-on-dark);
+    }
+
+    .btn-outline-light:hover {
+      border-color: var(--paper-on-dark);
+      background-color: rgba(247, 243, 237, 0.06);
+    }
+
+    .btn svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    /* -------- Slot de mídia com fallback elegante -------- */
+    .media-slot {
+      position: relative;
+      overflow: hidden;
+      background-color: var(--surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--line);
+    }
+
+    .media-slot img {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 0.45s ease, transform 0.65s var(--ease);
+    }
+
+    .media-slot img.is-loaded {
+      opacity: 1;
+    }
+
+    .media-slot img.is-missing {
+      display: none;
+    }
+
+    .media-fallback {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(142, 90, 60, 0.07), transparent 60%),
+        linear-gradient(145deg, #F5F0E8 0%, #EAE2D7 100%);
+      color: var(--ink-soft);
+    }
+
+    .media-fallback--dark {
+      background:
+        radial-gradient(circle at 75% 25%, rgba(212, 163, 131, 0.14), transparent 55%),
+        linear-gradient(155deg, #24211E 0%, #151412 100%);
+      color: var(--paper-on-dark);
+    }
+
+    .fallback-script {
+      font-family: var(--font-script);
+      font-size: clamp(1.9rem, 3.2vw, 2.7rem);
+      line-height: 1.05;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .media-fallback--dark .fallback-script {
+      color: var(--paper-on-dark);
+    }
+
+    .fallback-sub {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.02rem;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+    }
+
+    .media-fallback--dark .fallback-sub {
+      color: var(--muted-on-dark);
+    }
+
+    .fallback-file {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px dashed rgba(90, 84, 76, 0.35);
+      color: var(--ink-muted);
+      background-color: rgba(255, 255, 255, 0.45);
+    }
+
+    .media-fallback--dark .fallback-file {
+      color: var(--muted-on-dark);
+      border-color: rgba(247, 243, 237, 0.25);
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+
+    /* -------- Hero -------- */
+    .hero {
+      padding-block: clamp(44px, 7vw, 88px) clamp(72px, 10vw, 120px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: clamp(36px, 6vw, 80px);
+      align-items: center;
+    }
+
+    .hero-kicker {
+      font-size: 0.78rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 18px;
+      display: block;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(3.3rem, 7.6vw, 6.2rem);
+      font-weight: 500;
+      line-height: 0.94;
+      letter-spacing: -0.025em;
+      margin-bottom: 18px;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--accent);
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.05rem, 1.8vw, 1.24rem);
+      color: var(--ink-soft);
+      max-width: 44ch;
+      margin-bottom: 34px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 40px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 24px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+    }
+
+    .hero-meta a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.2s ease;
+    }
+
+    .hero-meta a:hover {
+      color: var(--accent);
+    }
+
+    .hero-meta svg {
+      width: 16px;
+      height: 16px;
+      opacity: 0.8;
+    }
+
+    .hero-visual-wrap {
+      position: relative;
+      padding-bottom: 16px;
+    }
+
+    .hero-media {
+      aspect-ratio: 4 / 5;
+      box-shadow: 0 24px 60px rgba(26, 25, 23, 0.08);
+    }
+
+    .hero-stamp {
+      position: absolute;
+      bottom: 0;
+      left: -24px;
+      z-index: 3;
+      background-color: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px 20px;
+      box-shadow: 0 12px 30px rgba(26, 25, 23, 0.07);
+    }
+
+    .hero-stamp-label {
+      display: block;
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 2px;
+    }
+
+    .hero-stamp-value {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--ink);
+    }
+
+    /* -------- Sobre / Muito Prazer -------- */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.78fr 1.22fr;
+      gap: clamp(36px, 6vw, 84px);
+      align-items: center;
+    }
+
+    .about-media {
+      aspect-ratio: 4 / 5;
+    }
+
+    .about-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .about-lead {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.7vw, 2.15rem);
+      font-weight: 400;
+      line-height: 1.38;
+      color: var(--ink);
+      margin-top: 22px;
+      margin-bottom: 34px;
+    }
+
+    .facts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+    }
+
+    .fact-label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .fact-value {
+      font-size: 0.94rem;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    /* -------- História -------- */
+    .history {
+      background-color: var(--surface);
+      border-block: 1px solid var(--line);
+    }
+
+    .history-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: clamp(36px, 6vw, 80px);
+      align-items: start;
+    }
+
+    .history-quote {
+      margin-top: 28px;
+      padding-left: 22px;
+      border-left: 2px solid var(--accent);
+      font-family: var(--font-script);
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      line-height: 1.15;
+      color: var(--ink);
+      max-width: 18ch;
+    }
+
+    .history-body p {
+      font-size: 1.04rem;
+      color: var(--ink-soft);
+      line-height: 1.8;
+      max-width: 60ch;
+    }
+
+    .history-body p + p {
+      margin-top: 18px;
+    }
+
+    .timeline {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(26, 25, 23, 0.12);
+    }
+
+    .timeline-step {
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      font-style: italic;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .timeline-title {
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .timeline-desc {
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+      line-height: 1.5;
+    }
+
+    /* -------- Experiência / Serviços -------- */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      margin-bottom: 48px;
+    }
+
+    .section-head-note {
+      max-width: 38ch;
+      font-size: 0.96rem;
+      color: var(--ink-soft);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .service-card {
+      background-color: var(--surface-card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: clamp(28px, 4vw, 44px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.35s var(--ease), border-color 0.35s ease, box-shadow 0.35s var(--ease);
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: 0 20px 44px rgba(26, 25, 23, 0.05);
+    }
+
+    .service-index {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--accent);
+      margin-bottom: 18px;
+      display: block;
+    }
+
+    .service-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.9rem, 3vw, 2.4rem);
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      margin-bottom: 16px;
+      line-height: 1.1;
+    }
+
+    .service-desc {
+      font-size: 0.98rem;
+      color: var(--ink-soft);
+      line-height: 1.72;
+      margin-bottom: 28px;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+    }
+
+    .tag-list li {
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      color: var(--ink-soft);
+      background-color: var(--surface);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    /* -------- Galeria / Trabalhos -------- */
+    .works {
+      padding-top: 0;
+    }
+
+    .works-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding-top: clamp(56px, 8vw, 96px);
+      border-top: 1px solid var(--line);
+      margin-bottom: 32px;
+    }
+
+    .works-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3.6vw, 2.75rem);
+      font-weight: 500;
+      line-height: 1.1;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      min-height: 38px;
+      padding: 7px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+      border: 1px solid var(--line);
+      background-color: transparent;
+      transition: all 0.25s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .filter-btn.is-active {
+      background-color: var(--ink);
+      border-color: var(--ink);
+      color: var(--bg);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .work-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .work-card.is-hidden {
+      display: none;
+    }
+
+    .work-card .media-slot {
+      aspect-ratio: 4 / 5;
+      transition: border-color 0.3s ease;
+    }
+
+    .work-card:hover .media-slot {
+      border-color: var(--accent);
+    }
+
+    .work-card:hover .media-slot img.is-loaded {
+      transform: scale(1.04);
+    }
+
+    .work-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding-inline: 2px;
+    }
+
+    .work-name {
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      font-weight: 500;
+      color: var(--ink);
+      min-width: 0;
+    }
+
+    .work-cat {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* -------- Contato / Encerramento -------- */
+    .contact {
+      background-color: var(--ink-dark-bg);
+      color: var(--paper-on-dark);
+      position: relative;
+      overflow: hidden;
+      padding-block: clamp(88px, 12vw, 148px) clamp(40px, 6vw, 56px);
+    }
+
+    .contact::before {
+      content: '';
+      position: absolute;
+      inset: -20% auto auto 50%;
+      transform: translateX(-50%);
+      width: 780px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(212, 163, 131, 0.13) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .contact-inner {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      max-width: 740px;
+      margin-inline: auto;
+    }
+
+    .contact .eyebrow {
+      color: var(--accent-light);
+      justify-content: center;
+    }
+
+    .contact-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.8rem, 6.8vw, 5.1rem);
+      font-weight: 500;
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+    }
+
+    .contact-script {
+      display: block;
+      font-family: var(--font-script);
+      font-size: clamp(2.8rem, 6.5vw, 4.9rem);
+      line-height: 1.05;
+      color: var(--accent-light);
+      margin-top: 6px;
+      margin-bottom: 24px;
+    }
+
+    .contact-lead {
+      font-size: clamp(1.05rem, 2vw, 1.24rem);
+      color: var(--muted-on-dark);
+      margin-bottom: 40px;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 44px;
+    }
+
+    .contact-channels {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px 26px;
+      padding: 18px 28px;
+      border-radius: 999px;
+      border: 1px solid var(--line-on-dark);
+      background-color: rgba(247, 243, 237, 0.03);
+      font-size: 0.92rem;
+      color: var(--paper-on-dark);
+    }
+
+    .channel-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.2s ease;
+    }
+
+    .channel-item:hover {
+      color: var(--accent-light);
+    }
+
+    .channel-sep {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background-color: var(--accent-light);
+      opacity: 0.6;
+    }
+
+    .footer-bar {
+      position: relative;
+      z-index: 1;
+      margin-top: clamp(64px, 9vw, 108px);
+      padding-top: 26px;
+      border-top: 1px solid var(--line-on-dark);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.82rem;
+      color: var(--muted-on-dark);
+    }
+
+    .footer-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s ease;
+    }
+
+    .footer-top:hover {
+      color: var(--paper-on-dark);
+    }
+
+    /* -------- Lightbox -------- */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background-color: rgba(22, 21, 19, 0.94);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .lightbox.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .lightbox-dialog {
+      position: relative;
+      max-width: min(92vw, 860px);
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .lightbox-img {
+      max-height: 78vh;
+      width: auto;
+      max-width: 100%;
+      border-radius: var(--radius);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+    }
+
+    .lightbox-caption {
+      text-align: center;
+      color: var(--paper-on-dark);
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+    }
+
+    .lightbox-caption span {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted-on-dark);
+      margin-top: 2px;
+    }
+
+    .lightbox-close,
+    .lightbox-nav {
+      position: fixed;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: rgba(247, 243, 237, 0.1);
+      color: var(--paper-on-dark);
+      border: 1px solid rgba(247, 243, 237, 0.16);
+      transition: background-color 0.2s ease;
+    }
+
+    .lightbox-close:hover,
+    .lightbox-nav:hover {
+      background-color: rgba(247, 243, 237, 0.2);
+    }
+
+    .lightbox-close {
+      top: 20px;
+      right: 20px;
+    }
+
+    .lightbox-prev {
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .lightbox-next {
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    /* -------- Toast de feedback -------- */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translate(-50%, 20px);
+      z-index: 300;
+      background-color: var(--paper-on-dark);
+      color: var(--ink-dark-bg);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s var(--ease);
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* -------- Animação suave de entrada -------- */
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.75s var(--ease), transform 0.75s var(--ease);
+    }
+
+    .js .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .js .reveal { opacity: 1; transform: none; transition: none; }
+      * { transition-duration: 0.01ms !important; }
+    }
+
+    /* -------- Responsivo -------- */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .about-grid,
+      .history-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-visual-wrap {
+        max-width: 440px;
+        width: 100%;
+      }
+
+      .hero-stamp {
+        left: 16px;
+      }
+
+      .about-media-wrap {
+        max-width: 400px;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: var(--nav-height);
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 12px 24px 24px;
+        background-color: var(--bg);
+        border-bottom: 1px solid var(--line);
+        box-shadow: 0 20px 40px rgba(26, 25, 23, 0.08);
+        transform: translateY(-16px);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.25s ease, transform 0.3s var(--ease);
+      }
+
+      .nav-links.is-open {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+      }
+
+      .nav-links a {
+        display: block;
+        padding: 14px 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 1rem;
+      }
+
+      .nav-links li:last-child a {
+        border-bottom: none;
+        margin-top: 12px;
+        text-align: center;
+      }
+
+      .facts-grid,
+      .timeline {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-stamp {
+        position: static;
+        margin-top: 14px;
+        display: inline-block;
+      }
+
+      .contact-channels {
+        border-radius: var(--radius-lg);
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .channel-sep {
+        display: none;
+      }
+
+      .lightbox-nav {
+        display: none;
+      }
+    }
+  </style>
+
+  <noscript>
+    <style>
+      .media-slot img { opacity: 1 !important; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+    </style>
+  </noscript>
+</head>
+<body>
+
+  <!-- Cabeçalho -->
+  <header class="header" id="header">
+    <div class="container nav-inner">
+      <a href="#inicio" class="brand" aria-label="Início — Gabriel Antunes">
+        <span class="brand-name">Gabriel Antunes</span>
+        <span class="brand-sub">Creative Portfolio</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+
+      <nav aria-label="Navegação principal">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#historia">História</a></li>
+          <li><a href="#experiencia">Experiência</a></li>
+          <li><a href="#trabalhos">Trabalhos</a></li>
+          <li><a href="#contato" class="nav-cta">Me conta</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- 1. Capa / Hero -->
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <span class="hero-kicker">Portfolio · Lettering e Caligrafia</span>
+          <h1 class="hero-title">Gabriel<br><em>Antunes</em></h1>
+          <p class="hero-subtitle">
+            Transformando palavras em arte através de lettering em paredes, ilustração digital minimalista e peças feitas sob medida.
+          </p>
+
+          <div class="hero-actions">
+            <a href="https://wa.me/5512996611511" class="btn btn-primary" target="_blank" rel="noopener noreferrer" data-wa-link>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              </svg>
+              Falar no WhatsApp
+            </a>
+            <a href="#trabalhos" class="btn btn-ghost">Ver trabalhos</a>
+          </div>
+
+          <div class="hero-meta">
+            <a href="https://wa.me/5512996611511" target="_blank" rel="noopener noreferrer" data-wa-link>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              <span data-wa-text>(12) 99661-1511</span>
+            </a>
+            <a href="https://www.instagram.com/http.anttunes/" target="_blank" rel="noopener noreferrer" data-ig-link>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+              </svg>
+              <span data-ig-text>@http.anttunes</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual-wrap reveal">
+          <div class="media-slot hero-media">
+            <img src="imagens/capa.jpg" alt="Arte de lettering e caligrafia por Gabriel Antunes" loading="eager">
+            <div class="media-fallback media-fallback--dark" aria-hidden="true">
+              <span class="fallback-script">Palavras que<br>viram arte</span>
+              <span class="fallback-sub">Lettering &amp; Caligrafia</span>
+              <span class="fallback-file">imagens/capa.jpg</span>
+            </div>
+          </div>
+
+          <div class="hero-stamp">
+            <span class="hero-stamp-label">Atendimento sob encomenda</span>
+            <span class="hero-stamp-value">Paredes &amp; Personalizados</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Muito Prazer -->
+    <section id="sobre">
+      <div class="container about-grid">
+        <div class="about-media-wrap reveal">
+          <div class="media-slot about-media">
+            <img src="imagens/sobre.jpg" alt="Retrato de Gabriel Antunes" loading="lazy">
+            <div class="media-fallback" aria-hidden="true">
+              <span class="fallback-script">Muito prazer</span>
+              <span class="fallback-sub">Foto de apresentação</span>
+              <span class="fallback-file">imagens/sobre.jpg</span>
+            </div>
+          </div>
+          <div class="about-caption">
+            <span>Gabriel Antunes</span>
+            <span>Creative Portfolio</span>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <span class="eyebrow">01 · Apresentação</span>
+          <h2 class="section-title">Muito prazer</h2>
+          <p class="about-lead">
+            Natural de Caçapava, graduado em Gestão de Pessoas e estudante de Psicologia. Hoje, além de artista de lettering, trabalho em Relações com a Comunidade na Tenaris, construindo relações que geram oportunidades para a cidade de Pindamonhangaba.
+          </p>
+
+          <div class="facts-grid">
+            <div>
+              <span class="fact-label">Raízes</span>
+              <span class="fact-value">Caçapava &amp; Pindamonhangaba, SP</span>
+            </div>
+            <div>
+              <span class="fact-label">Formação</span>
+              <span class="fact-value">Gestão de Pessoas e Psicologia</span>
+            </div>
+            <div>
+              <span class="fact-label">Atuação</span>
+              <span class="fact-value">Lettering &amp; Relações com a Comunidade (Tenaris)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. História -->
+    <section class="history" id="historia">
+      <div class="container history-grid">
+        <div class="reveal">
+          <span class="eyebrow">02 · Trajetória</span>
+          <h2 class="section-title">História</h2>
+          <blockquote class="history-quote">
+            “Quando descobri o prazer de transformar palavras em arte.”
+          </blockquote>
+        </div>
+
+        <div class="history-body reveal">
+          <p>
+            Minha história com o lettering começou no ensino médio, quando descobri o prazer de transformar palavras em arte. O que era apenas um hobby logo despertou o interesse das pessoas ao meu redor, que começaram a me pedir pequenos trabalhos.
+          </p>
+          <p>
+            A cada novo projeto, fui aprendendo, praticando e me aperfeiçoando. Com o tempo, aquela paixão cresceu e se tornou parte da minha trajetória profissional, sempre movida pela vontade de evoluir e criar algo único em cada trabalho.
+          </p>
+
+          <div class="timeline">
+            <div>
+              <div class="timeline-step">01</div>
+              <div class="timeline-title">O começo</div>
+              <p class="timeline-desc">No ensino médio, as letras ganharam forma como hobby.</p>
+            </div>
+            <div>
+              <div class="timeline-step">02</div>
+              <div class="timeline-title">Primeiros pedidos</div>
+              <p class="timeline-desc">Prática contínua e aperfeiçoamento a cada novo projeto.</p>
+            </div>
+            <div>
+              <div class="timeline-step">03</div>
+              <div class="timeline-title">Trajetória</div>
+              <p class="timeline-desc">Uma paixão que virou entrega criativa única e autoral.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Experiência -->
+    <section id="experiencia">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">03 · O que eu faço</span>
+            <h2 class="section-title">Experiência</h2>
+          </div>
+          <p class="section-head-note">
+            Composições pensadas do zero para dar personalidade a ambientes, presentes e momentos especiais.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <div>
+              <span class="service-index">01 — Ambientes</span>
+              <h3 class="service-title">Paredes</h3>
+              <p class="service-desc">
+                Experiência na criação de lettering artístico em paredes, utilizando tinta ou giz, desenvolvendo composições personalizadas que transformam ambientes e comunicam mensagens de forma única.
+              </p>
+            </div>
+            <ul class="tag-list">
+              <li>Tinta</li>
+              <li>Giz</li>
+              <li>Composições sob medida</li>
+              <li>Ambientes</li>
+            </ul>
+          </article>
+
+          <article class="service-card reveal">
+            <div>
+              <span class="service-index">02 — Detalhes únicos</span>
+              <h3 class="service-title">Personalização</h3>
+              <p class="service-desc">
+                Criação de peças personalizadas em lettering e ilustração digital minimalista para tornar cada detalhe único. Desenvolvo artes exclusivas para quadros, cartões, sacolas e caixas para presente, marcadores de página e diversos outros projetos personalizados.
+              </p>
+            </div>
+            <ul class="tag-list">
+              <li>Quadros</li>
+              <li>Cartões</li>
+              <li>Sacolas e caixas</li>
+              <li>Marcadores de página</li>
+              <li>Ilustração digital</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Galeria de Trabalhos -->
+    <section class="works" id="trabalhos">
+      <div class="container">
+        <div class="works-bar reveal">
+          <div>
+            <span class="eyebrow">04 · Seleção visual</span>
+            <h2 class="works-title">Projetos em destaque</h2>
+          </div>
+
+          <div class="filter-group" role="tablist" aria-label="Filtrar projetos">
+            <button class="filter-btn is-active" data-filter="todos" role="tab" aria-selected="true">Todos</button>
+            <button class="filter-btn" data-filter="paredes" role="tab" aria-selected="false">Paredes</button>
+            <button class="filter-btn" data-filter="personalizacao" role="tab" aria-selected="false">Personalização</button>
+          </div>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid">
+          <article class="work-card reveal" data-category="paredes">
+            <div class="media-slot">
+              <img src="imagens/parede-1.jpg" alt="Lettering em parede com tinta" loading="lazy">
+              <div class="media-fallback media-fallback--dark" aria-hidden="true">
+                <span class="fallback-script">Parede 01</span>
+                <span class="fallback-sub">Tinta ou giz</span>
+                <span class="fallback-file">imagens/parede-1.jpg</span>
+              </div>
+            </div>
+            <div class="work-info">
+              <h3 class="work-name">Lettering em parede</h3>
+              <span class="work-cat">Paredes</span>
+            </div>
+          </article>
+
+          <article class="work-card reveal" data-category="personalizacao">
+            <div class="media-slot">
+              <img src="imagens/parede-2.jpg" alt="Arte de lettering — Você é lindo do seu jeito" loading="lazy">
+              <div class="media-fallback media-fallback--dark" aria-hidden="true">
+                <span class="fallback-script">Lettering</span>
+                <span class="fallback-sub">Arte autoral</span>
+                <span class="fallback-file">imagens/parede-2.jpg</span>
+              </div>
+            </div>
+            <div class="work-info">
+              <h3 class="work-name">Lettering</h3>
+              <span class="work-cat">Personalização</span>
+            </div>
+          </article>
+
+          <article class="work-card reveal" data-category="personalizacao">
+            <div class="media-slot">
+              <img src="imagens/quadro-1.jpg" alt="Quadro personalizado em arte digital minimalista de família com lettering" loading="lazy">
+              <div class="media-fallback" aria-hidden="true">
+                <span class="fallback-script">Quadro digital</span>
+                <span class="fallback-sub">Arte digital personalizada</span>
+                <span class="fallback-file">imagens/quadro-1.jpg</span>
+              </div>
+            </div>
+            <div class="work-info">
+              <h3 class="work-name">Quadro personalizado em arte digital</h3>
+              <span class="work-cat">Personalização</span>
+            </div>
+          </article>
+
+          <article class="work-card reveal" data-category="personalizacao">
+            <div class="media-slot">
+              <img src="imagens/presente-1.jpg" alt="Sacola e caixa para presente personalizada" loading="lazy">
+              <div class="media-fallback" aria-hidden="true">
+                <span class="fallback-script">Presentes</span>
+                <span class="fallback-sub">Sacolas e caixas</span>
+                <span class="fallback-file">imagens/presente-1.jpg</span>
+              </div>
+            </div>
+            <div class="work-info">
+              <h3 class="work-name">Embalagem personalizada</h3>
+              <span class="work-cat">Personalização</span>
+            </div>
+          </article>
+
+          <article class="work-card reveal" data-category="personalizacao">
+            <div class="media-slot">
+              <img src="imagens/cartao-1.jpg" alt="Cartão e arte personalizada em lettering" loading="lazy">
+              <div class="media-fallback" aria-hidden="true">
+                <span class="fallback-script">Cartões &amp; artes</span>
+                <span class="fallback-sub">Artes personalizadas</span>
+                <span class="fallback-file">imagens/cartao-1.jpg</span>
+              </div>
+            </div>
+            <div class="work-info">
+              <h3 class="work-name">Cartão / arte personalizada</h3>
+              <span class="work-cat">Personalização</span>
+            </div>
+          </article>
+
+          <article class="work-card reveal" data-category="personalizacao">
+            <div class="media-slot">
+              <img src="imagens/marcador-1.jpg" alt="Cartão e arte personalizada com lettering" loading="lazy">
+              <div class="media-fallback" aria-hidden="true">
+                <span class="fallback-script">Cartões &amp; artes</span>
+                <span class="fallback-sub">Artes personalizadas</span>
+                <span class="fallback-file">imagens/marcador-1.jpg</span>
+              </div>
+            </div>
+            <div class="work-info">
+              <h3 class="work-name">Cartão / arte personalizada</h3>
+              <span class="work-cat">Personalização</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 6. Encerramento / Contato -->
+  <footer class="contact" id="contato">
+    <div class="container">
+      <div class="contact-inner reveal">
+        <span class="eyebrow">Vamos criar juntos</span>
+        <h2 class="contact-title">Tem uma ideia?</h2>
+        <span class="contact-script">Me conta.</span>
+        <p class="contact-lead">Bora transformar isso em arte comigo?</p>
+
+        <div class="contact-actions">
+          <a href="https://wa.me/5512996611511" class="btn btn-light" target="_blank" rel="noopener noreferrer" data-wa-link>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+            </svg>
+            Chamar no WhatsApp
+          </a>
+          <a href="https://www.instagram.com/http.anttunes/" class="btn btn-outline-light" target="_blank" rel="noopener noreferrer" data-ig-link>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+            </svg>
+            Ver Instagram
+          </a>
+          <button type="button" class="btn btn-outline-light" id="copyPhoneBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            Copiar número
+          </button>
+        </div>
+
+        <div class="contact-channels">
+          <a href="https://wa.me/5512996611511" class="channel-item" target="_blank" rel="noopener noreferrer" data-wa-link data-wa-text>(12) 99661-1511</a>
+          <span class="channel-sep" aria-hidden="true"></span>
+          <a href="https://www.instagram.com/http.anttunes/" class="channel-item" target="_blank" rel="noopener noreferrer" data-ig-link data-ig-text>@http.anttunes</a>
+        </div>
+      </div>
+
+      <div class="footer-bar">
+        <span>© 2026 Gabriel Antunes — Lettering e Caligrafia</span>
+        <a href="#inicio" class="footer-top">
+          Voltar ao topo
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="19" x2="12" y2="5"></line>
+            <polyline points="5 12 12 5 19 12"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox para abrir fotos da galeria -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visualização do projeto">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Fechar">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+    <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Projeto anterior">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </button>
+    <div class="lightbox-dialog">
+      <img class="lightbox-img" id="lightboxImg" src="" alt="">
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+    <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Próximo projeto">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Aviso rápido (copiar número / dica de foto) -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ============================================================
+       CONFIGURAÇÃO RÁPIDA — altere seus contatos em um só lugar
+       ============================================================ */
+    const CONFIG = {
+      whatsappDisplay: '(12) 99661-1511',
+      whatsappNumber: '5512996611511',
+      whatsappMessage: 'Olá, Gabriel! Vi seu portfólio e tenho uma ideia de projeto em lettering.',
+      instagramHandle: 'http.anttunes' // Se preferir, troque para 'anttunes.psi' ou 'http.antunes'
+    };
+
+    (function init() {
+      // Aplica contatos da CONFIG em todo o site
+      const waUrl = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(CONFIG.whatsappMessage)}`;
+      const igUrl = `https://www.instagram.com/${CONFIG.instagramHandle}/`;
+
+      document.querySelectorAll('[data-wa-link]').forEach(el => el.setAttribute('href', waUrl));
+      document.querySelectorAll('[data-wa-text]').forEach(el => el.textContent = CONFIG.whatsappDisplay);
+      document.querySelectorAll('[data-ig-link]').forEach(el => el.setAttribute('href', igUrl));
+      document.querySelectorAll('[data-ig-text]').forEach(el => el.textContent = `@${CONFIG.instagramHandle}`);
+
+      // Toast de feedback
+      const toast = document.getElementById('toast');
+      let toastTimer;
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 2600);
+      }
+
+      // Copiar número
+      const copyBtn = document.getElementById('copyPhoneBtn');
+      copyBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(CONFIG.whatsappDisplay);
+          showToast(`Número ${CONFIG.whatsappDisplay} copiado.`);
+        } catch {
+          showToast(`WhatsApp: ${CONFIG.whatsappDisplay}`);
+        }
+      });
+
+      // Cabeçalho ao rolar
+      const header = document.getElementById('header');
+      const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 16);
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      // Menu mobile
+      const menuToggle = document.getElementById('menuToggle');
+      const navLinks = document.getElementById('navLinks');
+      const closeMenu = () => {
+        navLinks.classList.remove('is-open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      };
+
+      menuToggle.addEventListener('click', () => {
+        const isOpen = navLinks.classList.toggle('is-open');
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+      });
+      navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+
+      // Fallback automático para imagens ainda não adicionadas na pasta imagens/
+      document.querySelectorAll('.media-slot img').forEach(img => {
+        const markLoaded = () => img.classList.add('is-loaded');
+        const markMissing = () => img.classList.add('is-missing');
+
+        img.addEventListener('load', markLoaded);
+        img.addEventListener('error', markMissing);
+
+        if (img.complete) {
+          if (img.naturalWidth > 0) {
+            markLoaded();
+          } else {
+            markMissing();
+          }
+        }
+      });
+
+      // Filtro da galeria
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const workCards = Array.from(document.querySelectorAll('.work-card'));
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.filter;
+          filterBtns.forEach(b => {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-selected', String(active));
+          });
+
+          workCards.forEach(card => {
+            const show = filter === 'todos' || card.dataset.category === filter;
+            card.classList.toggle('is-hidden', !show);
+          });
+        });
+      });
+
+      // Lightbox (abre imagens já carregadas)
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxCaption = document.getElementById('lightboxCaption');
+      const closeLbBtn = document.getElementById('lightboxClose');
+      const prevLbBtn = document.getElementById('lightboxPrev');
+      const nextLbBtn = document.getElementById('lightboxNext');
+      let currentIndex = 0;
+
+      const getLoadedVisibleCards = () =>
+        workCards.filter(card => {
+          if (card.classList.contains('is-hidden')) return false;
+          const img = card.querySelector('img');
+          return img && img.classList.contains('is-loaded');
+        });
+
+      function renderLightbox(index) {
+        const list = getLoadedVisibleCards();
+        if (!list.length) return;
+        currentIndex = (index + list.length) % list.length;
+        const card = list[currentIndex];
+        const img = card.querySelector('img');
+        const name = card.querySelector('.work-name').textContent;
+        const cat = card.querySelector('.work-cat').textContent;
+
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightboxCaption.innerHTML = `${name}<span>${cat}</span>`;
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove('is-open');
+        document.body.style.overflow = '';
+      }
+
+      workCards.forEach(card => {
+        card.addEventListener('click', () => {
+          const img = card.querySelector('img');
+          if (!img || !img.classList.contains('is-loaded')) {
+            const fileName = card.querySelector('.fallback-file')?.textContent || 'imagens/';
+            showToast(`Adicione o arquivo ${fileName} para visualizar a foto.`);
+            return;
+          }
+          const list = getLoadedVisibleCards();
+          currentIndex = list.indexOf(card);
+          renderLightbox(currentIndex);
+          lightbox.classList.add('is-open');
+          document.body.style.overflow = 'hidden';
+        });
+      });
+
+      closeLbBtn.addEventListener('click', closeLightbox);
+      prevLbBtn.addEventListener('click', () => renderLightbox(currentIndex - 1));
+      nextLbBtn.addEventListener('click', () => renderLightbox(currentIndex + 1));
+      lightbox.addEventListener('click', e => {
+        if (e.target === lightbox) closeLightbox();
+      });
+
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          closeMenu();
+          closeLightbox();
+        } else if (lightbox.classList.contains('is-open')) {
+          if (e.key === 'ArrowLeft') renderLightbox(currentIndex - 1);
+          if (e.key === 'ArrowRight') renderLightbox(currentIndex + 1);
+        }
+      });
+
+      // Animação sutil ao rolar a página
+      const reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+
+        reveals.forEach(el => observer.observe(el));
+      } else {
+        reveals.forEach(el => el.classList.add('is-visible'));
+      }
+    })();
+  </script>
+</body>
+</html>
